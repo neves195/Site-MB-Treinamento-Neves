@@ -8,6 +8,12 @@ integrado, fonte 500W, gabinete compacto), descarta golpes e manda o top 5 por W
 - **Anti-golpe:** descarta usados, preço < 55% da mediana do grupo e marcas desconhecidas.
 - **Ranking:** desempenho por real (GPU) / preço (SSD), com bônus por queda frente ao histórico de 30 dias.
 
+## Perfil vs. regras
+- `profile.yaml`: **o PC e o que você quer comprar** (placa-mãe, CPU, fonte, orçamentos). É o único arquivo que muda de pessoa para pessoa.
+- `config.yaml`: **regras gerais** (catálogo de GPUs com consumo e desempenho, marcas confiáveis, lojas, pontuação).
+- `agent/profile.py` junta os dois: o perfil vira filtros. Ex.: fonte de 500W qualidade `low` => GPU de até 165W;
+  placa-mãe sem slot M.2 => aceita SSD SATA.
+
 ## Rodar
 ```bash
 pip install -r requirements.txt

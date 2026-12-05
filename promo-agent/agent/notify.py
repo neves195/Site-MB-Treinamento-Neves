@@ -12,9 +12,9 @@ def brl(v: float) -> str:
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def format_message(ranked: dict[str, list[Offer]], today: str) -> str:
+def format_message(ranked: dict[str, list[Offer]], today: str, gpu_max: float, ssd_max: float) -> str:
     lines = [f"🔥 *Ofertas do dia – {today}*"]
-    titles = {"gpu": "🎮 *Placas de vídeo (até R$2.500)*", "ssd": "💾 *SSD NVMe 1TB (até R$1.000)*"}
+    titles = {"gpu": f"🎮 *Placas de vídeo (até {brl(gpu_max)[:-3]})*", "ssd": f"💾 *SSD 1TB (até {brl(ssd_max)[:-3]})*"}
     for cat in ("gpu", "ssd"):
         lines.append("")
         lines.append(titles[cat])

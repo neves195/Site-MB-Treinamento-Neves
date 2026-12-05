@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-from . import filters, notify
+from . import filters, notify, profile as profile_mod
 from .history import History
 from .scoring import rank
 from .sources import mercadolivre, rss
@@ -37,10 +37,13 @@ def collect(cfg: dict, fixtures: str | None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--profile", default="profile.yaml")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--fixtures")
     args = ap.parse_args(argv)
-    cfg = yaml.safe_load(Path(args.config).read_text())
+    rules = yaml.safe_load(Path(args.config).read_text())
+    profile = yaml.safe_load(Path(args.profile).read_text())
+    cfg = profile_mod.build(rules, profile)
     today = date.today()
 
     raw = list(collect(cfg, args.fixtures))
@@ -57,7 +60,7 @@ def main(argv=None):
     ranked = rank(offers, cfg["scoring"]["top_n"])
     hist.record(offers, today)
 
-    msg = notify.format_message(ranked, today.strftime("%d/%m/%Y"))
+    msg = notify.format_message(ranked, today.strftime("%d/%m/%Y"), cfg["gpu"]["max_price"], cfg["ssd"]["max_price"])
     print(msg)
     if not (args.dry_run or args.fixtures):
         notify.send_whatsapp(msg, cfg["whatsapp"]["provider"])
