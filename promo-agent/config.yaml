@@ -1,0 +1,59 @@
+# Configuração do agente de promoções de peças de PC.
+# Perfil: B450-A PRO MAX + Ryzen 5 5600 + fonte 500W + gabinete compacto (CV100).
+
+gpu:
+  max_price: 2500
+  min_price: 600            # abaixo disso quase sempre é golpe/anúncio errado
+  queries: ["placa de video rtx", "placa de video rx", "placa de video geforce"]
+  # Só modelos de baixo consumo (~<=170W, 1 conector) por causa da fonte de 500W.
+  # perf = desempenho relativo APROXIMADO em 1080p (RTX 3050 = 100). Ajuste à vontade.
+  allowed:
+    "rtx 3050": 100
+    "rtx 5050": 135
+    "rtx 3060": 135
+    "rtx 4060": 150
+    "rtx 5060": 185
+    "rtx 4060 ti": 185
+    "rx 6600": 130
+    "rx 6600 xt": 150
+    "rx 7600": 155
+    "rx 9060 xt": 205
+  exclude_words: [usado, usada, seminovo, defeito, reparo, sucata, "para pecas", retirada,
+                  mineracao, notebook, laptop, mobile, cooler, suporte, backplate, cabo,
+                  riser, "kit de", "water block", waterblock, bracket]
+
+ssd:
+  max_price: 1000
+  min_price: 250
+  queries: ["ssd nvme 1tb", "ssd m.2 nvme 1tb"]
+  nvme_only: true           # a B450 tem slot M.2; NVMe custa quase o mesmo que SATA
+  capacity: "1tb"
+  trusted_brands: [kingston, wd, "western digital", crucial, lexar, xpg, adata, samsung,
+                   sandisk, corsair, "kingspec", "patriot", "gigabyte", "pny", "acer", "redragon", "hikvision"]
+  exclude_words: [usado, usada, seminovo, externo, externa, portatil, "case", gabinete,
+                  adaptador, enclosure, "2tb", "512gb", "500gb", "256gb", "4tb", "kit"]
+
+scoring:
+  suspect_below_median: 0.55   # preço < 55% da mediana do grupo => provável golpe, descarta
+  top_n: 5
+
+history:
+  db_path: data/history.sqlite
+  window_days: 30
+
+sources:
+  mercadolivre:
+    enabled: true
+    # A API de busca do ML costuma exigir token. Crie um app em developers.mercadolivre.com.br
+    # e exporte ML_CLIENT_ID e ML_CLIENT_SECRET.
+    limit: 50
+  rss:
+    enabled: false
+    # Feeds de comunidades de promoção (preencha com URLs RSS válidas):
+    feeds: []
+
+whatsapp:
+  provider: callmebot       # callmebot (grátis, uso pessoal) | twilio
+  # Segredos vêm de variáveis de ambiente (nunca coloque aqui):
+  #   WHATSAPP_PHONE=5511999999999   CALLMEBOT_APIKEY=...
+  #   TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_WHATSAPP_FROM
