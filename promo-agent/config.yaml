@@ -46,7 +46,12 @@ sources:
     limit: 50
   rss:
     enabled: false
-    feeds: []                  # URLs RSS de comunidades de promoção
+    # Feeds de comunidades de promoção. Descubra a URL com:
+    #   python -m agent.run --discover https://<site-da-comunidade>
+    # e teste com:  python -m agent.run --check-feeds
+    # Depois coloque enabled: true. Exemplo de formato (URL fictícia):
+    #   - {name: "Comunidade X", url: "https://exemplo.com.br/promocoes/hardware.rss"}
+    feeds: []
 
 whatsapp:
   provider: callmebot          # callmebot (grátis, uso pessoal) | twilio

@@ -48,3 +48,15 @@ def test_profile_drives_gpu_limit():
 def test_no_m2_slot_accepts_sata():
     old = {**PROFILE, "setup": {**PROFILE["setup"], "motherboard": {"model": "x", "m2_slots": 0}}}
     assert profile.build(RULES, old)["ssd"]["nvme_only"] is False
+
+
+def test_rss_and_atom_parsing():
+    from agent.run import category_of
+    from agent.sources import rss
+    cat = category_of(CFG)
+    offers = list(rss.parse((Path(__file__).parent / "fixtures/feed.xml").read_text(), cat))
+    assert {(o.category, o.price) for o in offers} == {("gpu", 1349.90), ("ssd", 379.0)}
+    atom = """<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>RTX 4060 8GB R$ 1.799</title>
+              <link href="https://x/1"/></entry></feed>"""
+    assert [o.price for o in rss.parse(atom, cat)] == [1799.0]
+    assert rss.extract_price("por R$ 59") == 59.0 and rss.extract_price("De R$ 1.000 por R$ 799,90") == 799.90 and rss.extract_price("sem preço") is None

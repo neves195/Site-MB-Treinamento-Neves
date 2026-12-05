@@ -32,8 +32,17 @@ python -m agent.run                             # busca real e envia no WhatsApp
 3. **Agendamento diário:** `.github/workflows/promo-agent.yml` roda às 08h (Brasília).
    Cadastre os valores acima em *Settings → Secrets and variables → Actions*.
 
+## Feeds de comunidades de promoção
+```bash
+python -m agent.run --discover https://<site-da-comunidade>   # lista os feeds RSS anunciados na página
+python -m agent.run --check-feeds                             # testa os feeds de config.yaml
+```
+Coloque as URLs em `sources.rss.feeds` (`- {name: ..., url: ...}`) e ligue `enabled: true`.
+Aceita RSS 2.0 e Atom. O preço é lido do título ("R$ 1.899,90") ou da descrição ("de X por Y" vale o Y).
+Os links de feed apontam para a discussão da comunidade, não direto para a loja.
+
 ## Limitações atuais
-- Só Mercado Livre está implementado. KaBuM, Pichau, Terabyte e Amazon bloqueiam bots;
+- Só Mercado Livre e feeds RSS estão implementados; nenhuma URL de feed está configurada ainda (não achei URLs oficiais confirmadas). KaBuM, Pichau, Terabyte e Amazon bloqueiam bots;
   o caminho é feed RSS de comunidades de promoção (`sources.rss`) ou comparadores.
 - A busca real **ainda não foi testada** (o ambiente de desenvolvimento não tinha acesso à rede);
   filtros, ranking e mensagem foram testados com dados de exemplo.
